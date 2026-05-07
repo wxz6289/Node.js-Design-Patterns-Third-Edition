@@ -1,58 +1,59 @@
-import react from 'react'
-import htm from 'htm'
+import react from "react";
+import htm from "htm";
 
-const html = htm.bind(react.createElement)
+const html = htm.bind(react.createElement);
 
-function createRequestUri (query) {
-  return `https://api.github.com/search/repositories?q=${
-    encodeURIComponent(query)
-  }&sort=updated`
+function createRequestUri(query) {
+  return `https://api.github.com/search/repositories?q=${encodeURIComponent(
+    query,
+  )}&sort=updated`;
 }
 
 export class RecentGithubProjects extends react.Component {
-  constructor (props) {
-    super(props)
+  constructor(props) {
+    super(props);
     this.state = {
       loading: true,
-      projects: []
-    }
+      projects: [],
+    };
   }
 
-  async loadData () {
-    this.setState({ loading: true, projects: [] })
-    const response = await fetch(
-      createRequestUri(this.props.query),
-      { mode: 'cors' }
-    )
-    const responseBody = await response.json()
+  async loadData() {
+    this.setState({ loading: true, projects: [] });
+    const response = await fetch(createRequestUri(this.props.query), {
+      mode: "cors",
+    });
+    const responseBody = await response.json();
     this.setState({
       projects: responseBody.items,
-      loading: false
-    })
+      loading: false,
+    });
   }
 
-  componentDidMount () {
-    this.loadData()
+  componentDidMount() {
+    this.loadData();
   }
 
-  componentDidUpdate (prevProps) {
+  componentDidUpdate(prevProps) {
     if (this.props.query !== prevProps.query) {
-      this.loadData()
+      this.loadData();
     }
   }
 
-  render () {
+  render() {
     if (this.state.loading) {
-      return 'Loading ...'
+      return "Loading ...";
     }
 
     return html`<ul>
-      ${this.state.projects.map(project => html`
-        <li key=${project.id}>
-          <a href=${project.html_url}>${project.full_name}</a>:
-          ${' '}${project.description}
-        </li>
-      `)}
-    </ul>`
+      ${this.state.projects.map(
+        (project) => html`
+          <li key=${project.id}>
+            <a href=${project.html_url}>${project.full_name}</a>:
+            ${" "}${project.description}
+          </li>
+        `,
+      )}
+    </ul>`;
   }
 }

@@ -1,5 +1,5 @@
-const path = require('path')
-const webpack = require('webpack')
+const path = require("path");
+const webpack = require("webpack");
 
 /*
  * SplitChunksPlugin is enabled by default and replaced
@@ -14,7 +14,7 @@ const webpack = require('webpack')
  *
  */
 
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 /*
  * We've enabled HtmlWebpackPlugin for you! This generates a html
@@ -26,12 +26,12 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
  */
 
 module.exports = {
-  mode: 'development',
-  entry: './src/index.js',
+  mode: "development",
+  entry: "./src/index.js",
 
   output: {
-    filename: '[name].[chunkhash].js',
-    path: path.resolve(__dirname, 'dist')
+    filename: "[name].[chunkhash].js",
+    path: path.resolve(__dirname, "dist"),
   },
 
   plugins: [new webpack.ProgressPlugin(), new HtmlWebpackPlugin()],
@@ -41,18 +41,18 @@ module.exports = {
       cacheGroups: {
         vendors: {
           priority: -10,
-          test: /[\\/]node_modules[\\/]/
-        }
+          test: /[\\/]node_modules[\\/]/,
+        },
       },
 
-      chunks: 'async',
+      chunks: "async",
       minChunks: 1,
       minSize: 30000,
-      name: true
-    }
+      name: true,
+    },
   },
 
   devServer: {
-    open: true
-  }
-}
+    open: true,
+  },
+};

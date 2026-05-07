@@ -1,3 +1,3 @@
-import { Module } from 'module'
+import { Module } from "module";
 
-console.log(Module)
+console.log(Module);

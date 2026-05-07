@@ -1,39 +1,43 @@
-import react from 'react'
-import htm from 'htm'
-import { Link } from 'react-router-dom'
-import superagent from 'superagent'
-import { Header } from '../Header.js'
+import react from "react";
+import htm from "htm";
+import { Link } from "react-router-dom";
+import superagent from "superagent";
+import { Header } from "../Header.js";
 
-const html = htm.bind(react.createElement)
+const html = htm.bind(react.createElement);
 
 export class AuthorsIndex extends react.Component {
-  constructor (props) {
-    super(props)
+  constructor(props) {
+    super(props);
     this.state = {
       authors: [],
-      loading: true
-    }
+      loading: true,
+    };
   }
 
-  async componentDidMount () {
-    const { body } = await superagent.get('http://localhost:3001/api/authors')
-    this.setState({ loading: false, authors: body })
+  async componentDidMount() {
+    const { body } = await superagent.get("http://localhost:3001/api/authors");
+    this.setState({ loading: false, authors: body });
   }
 
-  render () {
+  render() {
     if (this.state.loading) {
-      return html`<${Header}/><div>Loading ...</div>`
+      return html`<${Header} />
+        <div>Loading ...</div>`;
     }
 
     return html`<div>
-      <${Header}/>
-      <div>${this.state.authors.map((author) =>
-        html`<div key=${author.id}>
+      <${Header} />
+      <div>
+        ${this.state.authors.map(
+          (author) =>
+            html`<div key=${author.id}>
           <p>
             <${Link} to="${`/author/${author.id}`}">${author.name}</>
           </p>
-        </div>`)}
+        </div>`,
+        )}
       </div>
-    </div>`
+    </div>`;
   }
 }

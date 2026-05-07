@@ -1,12 +1,12 @@
-import { db } from './db.js'
+import { db } from "./db.js";
 
-db.connect()
+db.connect();
 
-async function updateLastAccess () {
-  await db.query(`INSERT (${Date.now()}) INTO "LastAccesses"`)
+async function updateLastAccess() {
+  await db.query(`INSERT (${Date.now()}) INTO "LastAccesses"`);
 }
 
-updateLastAccess()
+updateLastAccess();
 setTimeout(() => {
-  updateLastAccess()
-}, 600)
+  updateLastAccess();
+}, 600);

@@ -1,10 +1,10 @@
-import split from 'split2'
+import split from "split2";
 
-async function main () {
-  const stream = process.stdin.pipe(split())
+async function main() {
+  const stream = process.stdin.pipe(split());
   for await (const line of stream) {
-    console.log(`You wrote: ${line}`)
+    console.log(`You wrote: ${line}`);
   }
 }
 
-main()
+main();

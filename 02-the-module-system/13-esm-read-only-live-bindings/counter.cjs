@@ -1,4 +1,4 @@
-exports.count = 0
+exports.count = 0;
 exports.increment = function () {
-  exports.count++
-}
+  exports.count++;
+};

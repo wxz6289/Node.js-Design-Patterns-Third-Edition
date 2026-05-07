@@ -1,17 +1,16 @@
-
-const statusUpdates = new Map()
+const statusUpdates = new Map();
 
 // The Target
 export const statusUpdateService = {
-  postUpdate (status) {
-    const id = Math.floor(Math.random() * 1000000)
-    statusUpdates.set(id, status)
-    console.log(`Status posted: ${status}`)
-    return id
+  postUpdate(status) {
+    const id = Math.floor(Math.random() * 1000000);
+    statusUpdates.set(id, status);
+    console.log(`Status posted: ${status}`);
+    return id;
   },
 
-  destroyUpdate (id) {
-    statusUpdates.delete(id)
-    console.log(`Status removed: ${id}`)
-  }
-}
+  destroyUpdate(id) {
+    statusUpdates.delete(id);
+    console.log(`Status removed: ${id}`);
+  },
+};

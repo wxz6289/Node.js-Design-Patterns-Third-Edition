@@ -1,15 +1,15 @@
-import { resolve, dirname } from 'path'
-import { fileURLToPath } from 'url'
-import react from 'react'
-import reactServer from 'react-dom/server.js'
-import htm from 'htm'
-import fastify from 'fastify'
-import fastifyStatic from 'fastify-static'
-import { StaticRouter } from 'react-router-dom'
-import { App } from './frontend/App.js'
+import { resolve, dirname } from "path";
+import { fileURLToPath } from "url";
+import react from "react";
+import reactServer from "react-dom/server.js";
+import htm from "htm";
+import fastify from "fastify";
+import fastifyStatic from "fastify-static";
+import { StaticRouter } from "react-router-dom";
+import { App } from "./frontend/App.js";
 
-const __dirname = dirname(fileURLToPath(import.meta.url))
-const html = htm.bind(react.createElement)
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const html = htm.bind(react.createElement);
 
 // ①
 const template = ({ content }) => `<!DOCTYPE html>
@@ -22,18 +22,20 @@ const template = ({ content }) => `<!DOCTYPE html>
     <div id="root">${content}</div>
     <script type="text/javascript" src="/public/main.js"></script>
   </body>
-</html>`
+</html>`;
 
-const server = fastify({ logger: true }) // ②
+const server = fastify({ logger: true }); // ②
 
-server.register(fastifyStatic, { // ③
-  root: resolve(__dirname, '..', 'public'),
-  prefix: '/public/'
-})
+server.register(fastifyStatic, {
+  // ③
+  root: resolve(__dirname, "..", "public"),
+  prefix: "/public/",
+});
 
-server.get('*', async (req, reply) => { // ④
-  const location = req.raw.originalUrl
-  const staticContext = {}
+server.get("*", async (req, reply) => {
+  // ④
+  const location = req.raw.originalUrl;
+  const staticContext = {};
   // ⑤
   const serverApp = html` 
     <${StaticRouter}
@@ -42,24 +44,24 @@ server.get('*', async (req, reply) => { // ④
     >
       <${App}/>
     </>
-  `
-  const content = reactServer.renderToString(serverApp) // ⑥
-  const responseHtml = template({ content })
+  `;
+  const content = reactServer.renderToString(serverApp); // ⑥
+  const responseHtml = template({ content });
 
-  let code = 200
+  let code = 200;
   if (staticContext.statusCode) {
-    code = staticContext.statusCode
+    code = staticContext.statusCode;
   }
 
-  reply.code(code).type('text/html').send(responseHtml)
-})
+  reply.code(code).type("text/html").send(responseHtml);
+});
 
-const port = Number.parseInt(process.env.PORT) || 3000 // ⑦
-const address = process.env.ADDRESS || '127.0.0.1'
+const port = Number.parseInt(process.env.PORT) || 3000; // ⑦
+const address = process.env.ADDRESS || "127.0.0.1";
 
 server.listen(port, address, function (err) {
   if (err) {
-    console.error(err)
-    process.exit(1)
+    console.error(err);
+    process.exit(1);
   }
-})
+});

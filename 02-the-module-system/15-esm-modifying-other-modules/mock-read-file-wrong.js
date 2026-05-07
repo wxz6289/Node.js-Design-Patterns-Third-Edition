@@ -1,21 +1,21 @@
-import * as fs from 'fs' // if we do this we get a module object, which has immutable properties
+import * as fs from "fs"; // if we do this we get a module object, which has immutable properties
 
-const originalReadFile = fs.readFile
+const originalReadFile = fs.readFile;
 
-let mockedResponse = null
+let mockedResponse = null;
 
-function mockedReadFile (path, cb) {
+function mockedReadFile(path, cb) {
   setImmediate(() => {
-    cb(null, mockedResponse)
-  })
+    cb(null, mockedResponse);
+  });
 }
 
-export function mockEnable (respondWith) {
-  mockedResponse = respondWith
-  fs.readFile = mockedReadFile // this will fail with:
+export function mockEnable(respondWith) {
+  mockedResponse = respondWith;
+  fs.readFile = mockedReadFile; // this will fail with:
   // TypeError: Cannot assign to read only property 'readFile' of object '[object Module]'
 }
 
-export function mockDisable () {
-  fs.readFile = originalReadFile
+export function mockDisable() {
+  fs.readFile = originalReadFile;
 }

@@ -1,3 +1,3 @@
-import { sayHello } from './say-hello.js'
+import { sayHello } from "./say-hello.js";
 
-console.log(sayHello('Node.js'))
+console.log(sayHello("Node.js"));

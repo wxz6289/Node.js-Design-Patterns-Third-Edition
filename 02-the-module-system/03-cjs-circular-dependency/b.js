@@ -1,8 +1,8 @@
-exports.loaded = false
+exports.loaded = false;
 
-const a = require('./a')
+const a = require("./a");
 
 module.exports = {
   a,
-  loaded: true // overrides the previous export
-}
+  loaded: true, // overrides the previous export
+};

@@ -1,48 +1,48 @@
-import { Transform } from 'stream'
+import { Transform } from "stream";
 
 export class LimitedParallelStream extends Transform {
-  constructor (concurrency, userTransform, opts) {
-    super({ ...opts, objectMode: true })
-    this.concurrency = concurrency
-    this.userTransform = userTransform
-    this.running = 0
-    this.continueCb = null
-    this.terminateCb = null
+  constructor(concurrency, userTransform, opts) {
+    super({ ...opts, objectMode: true });
+    this.concurrency = concurrency;
+    this.userTransform = userTransform;
+    this.running = 0;
+    this.continueCb = null;
+    this.terminateCb = null;
   }
 
-  _transform (chunk, enc, done) {
-    this.running++
+  _transform(chunk, enc, done) {
+    this.running++;
     this.userTransform(
       chunk,
       enc,
       this.push.bind(this),
-      this._onComplete.bind(this)
-    )
+      this._onComplete.bind(this),
+    );
     if (this.running < this.concurrency) {
-      done()
+      done();
     } else {
-      this.continueCb = done
+      this.continueCb = done;
     }
   }
 
-  _flush (done) {
+  _flush(done) {
     if (this.running > 0) {
-      this.terminateCb = done
+      this.terminateCb = done;
     } else {
-      done()
+      done();
     }
   }
 
-  _onComplete (err) {
-    this.running--
+  _onComplete(err) {
+    this.running--;
     if (err) {
-      return this.emit('error', err)
+      return this.emit("error", err);
     }
-    const tmpCb = this.continueCb
-    this.continueCb = null
-    tmpCb && tmpCb()
+    const tmpCb = this.continueCb;
+    this.continueCb = null;
+    tmpCb && tmpCb();
     if (this.running === 0) {
-      this.terminateCb && this.terminateCb()
+      this.terminateCb && this.terminateCb();
     }
   }
 }

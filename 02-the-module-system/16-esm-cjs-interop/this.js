@@ -1,1 +1,1 @@
-console.log(this) // undefined
+console.log(this); // undefined

@@ -1,2 +1,2 @@
-const moduleA = require('./moduleA')
-moduleA.run()
+const moduleA = require("./moduleA");
+moduleA.run();

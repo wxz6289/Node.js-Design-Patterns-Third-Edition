@@ -1,4 +1,4 @@
-const logger = require('./logger')
+const logger = require("./logger");
 
-logger('This is an informational message')
-logger.verbose('This is a verbose message')
+logger("This is an informational message");
+logger.verbose("This is a verbose message");

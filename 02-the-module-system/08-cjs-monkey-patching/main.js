@@ -1,4 +1,5 @@
-require('./patcher')
-const logger = require('./logger')
+require("./patcher");
+const logger = require("./logger");
 
-logger.customMessage()
+logger.customMessage();
+logger.log(`This is a test message ${logger.count}`);

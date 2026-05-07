@@ -1,19 +1,17 @@
-import superagent from 'superagent'
+import superagent from "superagent";
 
 export class CheckUrls {
-  constructor (urls) {
-    this.urls = urls
+  constructor(urls) {
+    this.urls = urls;
   }
 
-  async * [Symbol.asyncIterator] () {
+  async *[Symbol.asyncIterator]() {
     for (const url of this.urls) {
       try {
-        const checkResult = await superagent
-          .head(url)
-          .redirects(2)
-        yield `${url} is up, status: ${checkResult.status}`
+        const checkResult = await superagent.head(url).redirects(2);
+        yield `${url} is up, status: ${checkResult.status}`;
       } catch (err) {
-        yield `${url} is down, error: ${err.message}`
+        yield `${url} is down, error: ${err.message}`;
       }
     }
   }

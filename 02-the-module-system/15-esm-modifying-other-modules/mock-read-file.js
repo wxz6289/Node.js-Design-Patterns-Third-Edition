@@ -1,20 +1,20 @@
-import fs from 'fs'
+import fs from "fs";
 
-const originalReadFile = fs.readFile
+const originalReadFile = fs.readFile;
 
-let mockedResponse = null
+let mockedResponse = null;
 
-function mockedReadFile (path, cb) {
+function mockedReadFile(path, cb) {
   setImmediate(() => {
-    cb(null, mockedResponse)
-  })
+    cb(null, mockedResponse);
+  });
 }
 
-export function mockEnable (respondWith) {
-  mockedResponse = respondWith
-  fs.readFile = mockedReadFile
+export function mockEnable(respondWith) {
+  mockedResponse = respondWith;
+  fs.readFile = mockedReadFile;
 }
 
-export function mockDisable () {
-  fs.readFile = originalReadFile
+export function mockDisable() {
+  fs.readFile = originalReadFile;
 }

@@ -1,34 +1,36 @@
-import fastify from 'fastify'
-import fastifyCors from 'fastify-cors'
-import { authors } from './data/authors.js'
+import fastify from "fastify";
+import fastifyCors from "fastify-cors";
+import { authors } from "./data/authors.js";
 
-const server = fastify({ logger: true }) // ①
+const server = fastify({ logger: true }); // ①
 
-server.register(fastifyCors, { origin: true }) // ②
+server.register(fastifyCors, { origin: true }); // ②
 
-server.get('/api/authors', // ③
+server.get(
+  "/api/authors", // ③
   async function (req, reply) {
-    return authors.map(({ id, name }) => ({ id, name }))
-  }
-)
+    return authors.map(({ id, name }) => ({ id, name }));
+  },
+);
 
-server.get('/api/author/:authorId', // ④
+server.get(
+  "/api/author/:authorId", // ④
   async function (req, reply) {
-    const author = authors.find(({ id }) => id === req.params.authorId)
+    const author = authors.find(({ id }) => id === req.params.authorId);
     if (!author) {
-      reply.code(404)
-      return { error: 'Author not found' }
+      reply.code(404);
+      return { error: "Author not found" };
     }
-    return author
-  }
-)
+    return author;
+  },
+);
 
-const port = Number.parseInt(process.env.PORT) || 3001 // ⑤
-const address = process.env.ADDRESS || '127.0.0.1'
+const port = Number.parseInt(process.env.PORT) || 3001; // ⑤
+const address = process.env.ADDRESS || "127.0.0.1";
 
 server.listen(port, address, function (err) {
   if (err) {
-    console.error(err)
-    process.exit(1)
+    console.error(err);
+    process.exit(1);
   }
-})
+});

@@ -1,6 +1,6 @@
-const path = require('path')
-const webpack = require('webpack')
-const TerserPlugin = require('terser-webpack-plugin')
+const path = require("path");
+const webpack = require("webpack");
+const TerserPlugin = require("terser-webpack-plugin");
 
 /*
  * SplitChunksPlugin is enabled by default and replaced
@@ -15,7 +15,7 @@ const TerserPlugin = require('terser-webpack-plugin')
  *
  */
 
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+const HtmlWebpackPlugin = require("html-webpack-plugin");
 
 /*
  * We've enabled HtmlWebpackPlugin for you! This generates a html
@@ -27,12 +27,12 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
  */
 
 module.exports = {
-  mode: 'production',
-  entry: './src/index.js',
+  mode: "production",
+  entry: "./src/index.js",
 
   output: {
-    filename: '[name].[chunkhash].js',
-    path: path.resolve(__dirname, 'dist')
+    filename: "[name].[chunkhash].js",
+    path: path.resolve(__dirname, "dist"),
   },
 
   plugins: [
@@ -40,31 +40,31 @@ module.exports = {
     new HtmlWebpackPlugin(),
     new webpack.NormalModuleReplacementPlugin(
       /src\/say-hello\.js$/,
-      path.resolve(__dirname, 'src', 'say-hello-browser.js')
-    )
+      path.resolve(__dirname, "src", "say-hello-browser.js"),
+    ),
   ],
 
   module: {
     rules: [
       {
         test: /.(js|jsx)$/,
-        include: [path.resolve(__dirname, 'src')],
-        loader: 'babel-loader',
+        include: [path.resolve(__dirname, "src")],
+        loader: "babel-loader",
 
         options: {
-          plugins: ['syntax-dynamic-import'],
+          plugins: ["syntax-dynamic-import"],
 
           presets: [
             [
-              '@babel/preset-env',
+              "@babel/preset-env",
               {
-                modules: false
-              }
-            ]
-          ]
-        }
-      }
-    ]
+                modules: false,
+              },
+            ],
+          ],
+        },
+      },
+    ],
   },
 
   optimization: {
@@ -72,31 +72,33 @@ module.exports = {
       cacheGroups: {
         vendors: {
           priority: -10,
-          test: /[\\/]node_modules[\\/]/
-        }
+          test: /[\\/]node_modules[\\/]/,
+        },
       },
 
-      chunks: 'async',
+      chunks: "async",
       minChunks: 1,
       minSize: 30000,
-      name: true
+      name: true,
     },
     minimize: true,
-    minimizer: [new TerserPlugin({
-      terserOptions: {
-        mangle: false,
-        output: {
-          beautify: true
+    minimizer: [
+      new TerserPlugin({
+        terserOptions: {
+          mangle: false,
+          output: {
+            beautify: true,
+          },
+          compress: {
+            dead_code: true,
+            if_return: true,
+          },
         },
-        compress: {
-          dead_code: true,
-          if_return: true
-        }
-      }
-    })]
+      }),
+    ],
   },
 
   devServer: {
-    open: true
-  }
-}
+    open: true,
+  },
+};

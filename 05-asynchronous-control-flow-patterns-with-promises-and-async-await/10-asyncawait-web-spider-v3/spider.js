@@ -1,51 +1,51 @@
-import { promises as fsPromises } from 'fs'
-import { dirname } from 'path'
-import superagent from 'superagent'
-import mkdirp from 'mkdirp'
-import { urlToFilename, getPageLinks } from './utils.js'
-import { promisify } from 'util'
+import { promises as fsPromises } from "fs";
+import { dirname } from "path";
+import superagent from "superagent";
+import mkdirp from "mkdirp";
+import { urlToFilename, getPageLinks } from "./utils.js";
+import { promisify } from "util";
 
-const mkdirpPromises = promisify(mkdirp)
+const mkdirpPromises = promisify(mkdirp);
 
-async function download (url, filename) {
-  console.log(`Downloading ${url}`)
-  const { text: content } = await superagent.get(url)
-  await mkdirpPromises(dirname(filename))
-  await fsPromises.writeFile(filename, content)
-  console.log(`Downloaded and saved: ${url}`)
-  return content
+async function download(url, filename) {
+  console.log(`Downloading ${url}`);
+  const { text: content } = await superagent.get(url);
+  await mkdirpPromises(dirname(filename));
+  await fsPromises.writeFile(filename, content);
+  console.log(`Downloaded and saved: ${url}`);
+  return content;
 }
 
-async function spiderLinks (currentUrl, content, nesting) {
+async function spiderLinks(currentUrl, content, nesting) {
   if (nesting === 0) {
-    return
+    return;
   }
 
-  const links = getPageLinks(currentUrl, content)
-  const promises = links.map(link => spider(link, nesting - 1))
+  const links = getPageLinks(currentUrl, content);
+  const promises = links.map((link) => spider(link, nesting - 1));
 
-  return Promise.all(promises)
+  return Promise.all(promises);
 }
 
-const spidering = new Set()
+const spidering = new Set();
 
-export async function spider (url, nesting) {
+export async function spider(url, nesting) {
   if (spidering.has(url)) {
-    return
+    return;
   }
-  spidering.add(url)
+  spidering.add(url);
 
-  const filename = urlToFilename(url)
-  let content
+  const filename = urlToFilename(url);
+  let content;
   try {
-    content = await fsPromises.readFile(filename, 'utf8')
+    content = await fsPromises.readFile(filename, "utf8");
   } catch (err) {
-    if (err.code !== 'ENOENT') {
-      throw err
+    if (err.code !== "ENOENT") {
+      throw err;
     }
 
-    content = await download(url, filename)
+    content = await download(url, filename);
   }
 
-  return spiderLinks(url, content, nesting)
+  return spiderLinks(url, content, nesting);
 }
